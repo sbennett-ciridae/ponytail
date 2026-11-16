@@ -35,9 +35,11 @@ This is a report the user asked for, so give it in full.
 3. **Scale:** fine for one user, wrong for many: check-then-write races, the
    same work done by every process, memory or lists that only grow, a query
    per item, O(n^2) on big input, per-process state that must be shared.
-4. **Missing test:** risky new logic (a branch, a parser, money, security,
-   data writes, a bug fix) with no test that fails when it breaks. One good
-   test, not coverage.
+4. **Missing test:** risky new logic (a parser, money, security, data writes,
+   a bug fix) with no test or check that fails when it breaks. One good test,
+   not coverage. A missing test for framework behavior, a configured value, or
+   a thin wrapper is not a finding; a new test that only proves those is an
+   unneeded line.
 5. **Speed:** big slowdowns are problems. Small wins (work repeated in a hot
    loop) are suggestions; some software counts every millisecond.
 6. **Lean:** code that should not exist or should be smaller.
